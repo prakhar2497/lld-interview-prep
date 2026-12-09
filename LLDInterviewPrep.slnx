@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LLD.DesignPatterns/LLD.DesignPatterns.csproj" />
+    <Project Path="src/LLD.OOP/LLD.OOP.csproj" />
+    <Project Path="src/LLD.Problems/LLD.Problems.csproj" />
+    <Project Path="src/LLD.SOLID/LLD.SOLID.csproj" />
+  </Folder>
+</Solution>
