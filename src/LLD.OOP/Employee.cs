@@ -6,9 +6,33 @@ namespace LLD.OOP
 {
     public class Employee
     {
-        int EmployeeId;
-        public string Name { get; set; }
-        public string Department { get; set; }
+        public int EmployeeId { get; }
+
+        private string _name = string.Empty;
+        public string Name 
+        { 
+            get
+            {
+                return _name;
+            }
+            set 
+            {
+                if(string.IsNullOrEmpty(value))
+                    throw new ArgumentNullException("Name cannot be null or empty.");
+                _name = value;
+            }
+        }
+
+        private string _department = string.Empty;
+        public string Department {
+            get { return _department; }
+            set
+            {
+                if (string.IsNullOrEmpty(value))
+                    throw new ArgumentNullException("Department cannot be null or empty.");
+                _department = value;
+            }
+        }
         decimal _salary;
         public decimal Salary
         {
@@ -16,7 +40,7 @@ namespace LLD.OOP
             {
                 return _salary;
             }
-            set
+            private set
             {
                 if (value < 0) 
                 {
@@ -58,12 +82,32 @@ namespace LLD.OOP
             Console.WriteLine("Name {0}", Name);
             Console.WriteLine("Department {0}", Department);
             Console.WriteLine("Monthly Salary {0}", Salary);
-            Console.WriteLine("Annual Salary {0}", CalculateAnnualSalary(Salary));
+            Console.WriteLine("Annual Salary {0}", CalculateAnnualSalary());
         }
 
-        public decimal CalculateAnnualSalary(decimal monthlySalary) 
+        public decimal CalculateAnnualSalary() 
         { 
-            return monthlySalary * 12;
+            return Salary * 12;
+        }
+
+        public void IncreaseSalary(decimal amount)
+        {
+            if (amount <= 0)
+            {
+                throw new ArgumentException("Amount cannot be negative.");
+            }
+
+            Salary += amount;
+        }
+
+        public void DecreaseSalary(decimal amount) 
+        {
+            if (amount <= 0 || amount > Salary)
+            {
+                throw new ArgumentException("Amount cannot be negative or greater than Salary");
+            }
+
+            Salary -= amount;
         }
     }
 }
